@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-auction"
+version = "1.0.0"
+description = "Аукціон гравців: лоти за фіксованою ціною, комісія, скринька для непроданого і виручки"
+requires-python = ">=3.10"
+dependencies = ["endstone>=0.11.0"]
+
+[project.entry-points.endstone]
+auction = "endstone_auction:AuctionPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_auction"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_auction/lang.json" = "endstone_auction/lang.json"
